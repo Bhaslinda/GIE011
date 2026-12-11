@@ -252,9 +252,14 @@
                 document.body.innerHTML = `
                     <div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
                         <div class="bg-white p-8 rounded-lg shadow-md text-center max-w-md border border-amber-400">
-                            <h2 class="text-xl font-bold text-amber-700 mb-2">TIDAK LAYAK MENGAKSES</h2>
-                            <p class="text-sm text-gray-700 mb-4">Halaman ini hanya dibuka secara automatik kepada pelajar yang mendapat keputusan <strong>BELUM TERAMPIL</strong> pada penilaian utama.</p>
-                            <a href="index.html" class="inline-block bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded">Kembali ke Menu Utama</a>
+                            <h2 class="text-xl font-bold text-amber-700 mb-2">PENGESAHAN KELAYAKAN ULANG NILAI</h2>
+                            <p class="text-sm text-gray-700 mb-4">Halaman ini dikhaskan untuk pelajar berstatus <strong>BELUM TERAMPIL</strong>. Jika anda telah mengambil ujian sebelum sistem dikemaskini, sila masukkan <strong>Kod Pengesahan Pegawai Penilai</strong> untuk meneruskan.</p>
+                            <div class="space-y-3">
+                                <button onclick="bukaAksesManual()" class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded shadow">
+                                    🔑 MASUKKAN KOD PENGESAHAN PENGAJAR
+                                </button>
+                                <a href="index.html" class="block text-xs text-blue-700 hover:underline font-semibold">Kembali ke Menu Utama</a>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -271,6 +276,16 @@
                 document.getElementById('inputTarikh').value = savedData.tarikh;
             }
         });
+
+        function bukaAksesManual() {
+            const kod = prompt("Sila masukkan Kod Pengesahan daripada Pegawai Penilai (PP):");
+            if (kod === "ULANGGIE011" || kod === "ulanggie011") {
+                localStorage.setItem(KUNCI_LAYAK, 'true');
+                location.reload();
+            } else if (kod !== null) {
+                alert("❌ Kod pengesahan salah! Sila rujuk Pegawai Penilai anda.");
+            }
+        }
 
         function startQuiz(e) {
             e.preventDefault();
