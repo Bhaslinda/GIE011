@@ -134,7 +134,30 @@
         </section>
 
         <section id="omrSection" class="hidden bg-white p-6 sm:p-8 rounded-lg shadow-lg border border-gray-300">
-            <div class="no-print mb-6 flex justify-between items-center bg-gray-50 p-3 rounded border border-gray-200">
+            <div class="<!-- PANEL KAWALAN CETAK PDF & ULANG NILAI -->
+<div class="no-print mb-6 bg-gray-50 p-4 rounded-lg border border-gray-300 space-y-3">
+    <div class="flex flex-wrap justify-between items-center gap-2">
+        <span class="text-xs text-gray-700 font-bold">Borang OMR Rasmi Pelajar — ISLAMIC EDUCATION (GIE011)</span>
+        <button onclick="simpanBuktiPDF()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2.5 rounded shadow transition">
+            🖨️ SIMPAN BUKTI PENILAIAN (PDF)
+        </button>
+    </div>
+
+    <!-- Kotak Amaran Khas Jika BELUM TERAMPIL (Tersembunyi secara lalai) -->
+    <div id="panelUlangNilai" class="hidden border-t border-red-200 pt-3 mt-3 bg-red-50 p-3 rounded">
+        <p class="text-xs text-red-800 font-bold mb-1">⚠️ KEPUTUSAN: BELUM TERAMPIL (MARKAH DI BAWAH 60%)</p>
+        <p class="text-xs text-red-700 mb-3">
+            <strong>Langkah 1:</strong> Klik butang <strong>"SIMPAN BUKTI PENILAIAN (PDF)"</strong> di atas dan pilih <em>Save as PDF</em> sebagai bukti rekod percubaan pertama anda.<br>
+            <strong>Langkah 2:</strong> Selepas menyimpan PDF, klik butang merah di bawah untuk menduduki Penilaian Ulang Nilai.
+        </p>
+        <div class="flex justify-end">
+            <!-- PENTING: Tukar href mengikut fail (kuizulangnilai1.html / kuizulangnilai2.html / ujianulangnilai1.html / ujianulangnilai2.html) -->
+            <a id="btnUlangNilai" href="ujianulangnilai2.html" onclick="return sahkanSimpanPDF()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded shadow transition">
+                TERUSKAN KE PENILAIAN ULANG NILAI &rarr;
+            </a>
+        </div>
+    </div>
+</div>">
                 <span class="text-xs text-gray-600 font-medium">Borang OMR Rasmi Pelajar - ISLAMIC EDUCATION (GIE011) - UJIAN 2</span>
                 <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded shadow">
                     🖨️ CETAK BORANG OMR / SIMPAN PDF
@@ -448,13 +471,50 @@
             document.getElementById('omrMarkahDetail').innerText = `(${totalCorrect} / 30 Soalan Betul)`;
 
             const badge = document.getElementById('omrKeputusanBadge');
-            if (percentage >= 60) {
+            const isPassed = percentage >= 60;
+            const badge = document.getElementById('omrKeputusanBadge');
+            const panelUlangNilai = document.getElementById('panelUlangNilai');
+
+            // Tukar K1 kepada K2, U1, atau U2 mengikut fail yang sedang diedit
+            const KUNCI_PASPORT = 'layakUlangNilai_K1';
+
+            if (isPassed) {
                 badge.innerText = "TERAMPIL";
                 badge.className = "text-2xl font-black mt-1 px-4 py-1 rounded bg-green-100 text-green-800 border border-green-400";
+                localStorage.removeItem(KUNCI_PASPORT);
+                panelUlangNilai.classList.add('hidden');
             } else {
                 badge.innerText = "BELUM TERAMPIL";
                 badge.className = "text-2xl font-black mt-1 px-4 py-1 rounded bg-red-100 text-red-800 border border-red-400";
+                
+                localStorage.setItem(KUNCI_PASPORT, 'true');
+                localStorage.setItem('dataPelajar_UlangNilai', JSON.stringify(studentDetails));
+                
+                panelUlangNilai.classList.remove('hidden');
             }
+        }
+
+        let sudahKlikSimpanPDF = false;
+
+        function simpanBuktiPDF() {
+            sudahKlikSimpanPDF = true;
+            const tajukAsal = document.title;
+            const namaBersih = studentDetails.nama.trim().replace(/\s+/g, '_').toUpperCase();
+            const statusText = document.getElementById('omrKeputusanBadge').innerText.replace(/\s+/g, '_');
+            
+            // Tukar KUIZ1 kepada KUIZ2, UJIAN1, atau UJIAN2 mengikut fail yang sedang diedit
+            document.title = `BUKTI_OMR_GIE011_UJIAN21_${namaBersih}_${statusText}`;
+            window.print();
+            
+            setTimeout(() => { document.title = tajukAsal; }, 1000);
+        }
+
+        function sahkanSimpanPDF() {
+            if (!sudahKlikSimpanPDF) {
+                alert("⚠️ PERHATIAN!\n\nSila klik butang 'SIMPAN BUKTI PENILAIAN (PDF)' terlebih dahulu untuk menyimpan salinan OMR keputusan Belum Terampil anda sebelum meneruskan ke Penilaian Ulang Nilai.");
+                return false;
+            }
+            return confirm("Pastikan fail PDF bukti penilaian pertama anda telah berjaya disimpan ke dalam peranti. Teruskan ke Penilaian Ulang Nilai sekarang?");
         }
 
         function formatDate(str) {
