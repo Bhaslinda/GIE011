@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISLAMIC EDUCATION (GIE011) - UJIAN 2 (ULANG NILAI)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background-color: white !important; color: black !important; }
+            .page-break { page-break-before: always; }
+        }
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .omr-bubble {
+            width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #374151;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: bold; position: relative; background-color: #fff;
+        }
+        .omr-bubble.filled { background-color: #111827 !important; color: #ffffff !important; }
+        .omr-mark { position: absolute; font-size: 16px; font-weight: 900; line-height: 1; top: -3px; }
+        .omr-mark.correct { color: #22c55e; text-shadow: 0px 0px 2px #ffffff; }
+        .omr-mark.wrong { color: #ef4444; text-shadow: 0px 0px 2px #ffffff; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800 font-sans leading-relaxed">
+
+    <header class="bg-red-900 text-white shadow-md no-print sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold tracking-wide">KOLEJ TEKNOLOGI TERMAJU</h1>
+                <p class="text-xs text-red-200">JABATAN TENAGA MANUSIA, KAMPUS SANDAKAN</p>
+            </div>
+            <div class="mt-2 sm:mt-0 text-right">
+                <span class="inline-block bg-red-800 text-red-100 text-xs px-3 py-1 rounded-full font-semibold">
+                    MODUL: ISLAMIC EDUCATION (GIE011) — UJIAN 2 (ULANG NILAI)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 sm:p-6">
+
+        <section id="studentFormSection" class="bg-white rounded-lg shadow-md p-6 mb-6 no-print">
+            <h2 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">MAKLUMAT PELAJAR (PENILAIAN ULANG NILAI)</h2>
+            
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-3 mb-5 text-xs text-amber-800">
+                <p class="font-bold mb-1">⚠️ PERATURAN PENILAIAN ULANG NILAI:</p>
+                <ul class="list-disc list-inside space-y-0.5">
+                    <li>Penilaian ulang nilai ini hanya dibenarkan diambil <strong>SEKALI SAHAJA</strong>.</li>
+                    <li>Sistem <strong>Mod Skrin Penuh (Fullscreen)</strong> akan diaktifkan secara automatik.</li>
+                    <li>Dilarang menukar tab, membuka aplikasi lain, menyalin teks, atau keluar dari skrin penuh (Maksimum 3 amaran).</li>
+                </ul>
+            </div>
+
+            <form id="quizForm" onsubmit="startQuiz(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pelajar <span class="text-red-500">*</span></label>
+                        <input type="text" id="inputNama" required placeholder="Contoh: MUHAMMAD AMIR BIN ROSLI" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">No. Kad Pengenalan <span class="text-red-500">*</span></label>
+                        <input type="text" id="inputIC" required placeholder="Contoh: 040512-12-5432" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">NDP (No. Daftar Pelajar) <span class="text-red-500">*</span></label>
+                        <input type="text" id="inputNDP" required placeholder="Contoh: 23224012" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Kelas <span class="text-red-500">*</span></label>
+                        <select id="inputKelas" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-red-600">
+                            <option value="" disabled selected>-- Sila Pilih Kelas --</option>
+                            <option value="STAS03 - SEM. 1">STAS03 - SEM. 1</option>
+                            <option value="SWKA03 - SEM. 1">SWKA03 - SEM. 1</option>
+                            <option value="SWFL03 - SEM. 1">SWFL03 - SEM. 1</option>
+                            <option value="SMET03 - SEM. 1">SMET03 - SEM. 1</option>
+                            <option value="SIKR03 - SEM. 1">SIKR03 - SEM. 1</option>
+                            <option value="SETL03 - SEM. 1">SETL03 - SEM. 1</option>
+                            <option value="SMPU03 - SEM. 1">SMPU03 - SEM. 1</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Sesi Latihan <span class="text-red-500">*</span></label>
+                        <input type="text" id="inputSesi" required placeholder="Contoh: SESI 2 / 2026" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tarikh Ujian <span class="text-red-500">*</span></label>
+                        <input type="date" id="inputTarikh" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pegawai Penilai <span class="text-red-500">*</span></label>
+                        <input type="text" id="inputPengajar" value="NUR SYAFIQAH BINTI ARMAN" readonly class="w-full border border-gray-300 bg-gray-100 text-gray-700 font-semibold rounded px-3 py-2 text-sm focus:outline-none cursor-not-allowed">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button type="submit" class="w-full bg-red-700 hover:bg-red-800 text-white font-semibold py-2.5 rounded transition shadow-md">
+                        MULA JAWAB PENILAIAN ULANG NILAI
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="quizQuestionsSection" class="hidden bg-white rounded-lg shadow-md p-6 mb-6 no-print no-select">
+            <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-6 gap-2">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">ISLAMIC EDUCATION (GIE011) - UJIAN 2 ULANG NILAI (30 SOALAN)</h2>
+                    <p class="text-xs text-gray-500">Pilih SATU jawapan yang tepat bagi setiap soalan.</p>
+                </div>
+                <div class="text-right">
+                    <div id="timerDisplay" class="text-lg font-bold text-red-600 mb-0.5">Masa: 60:00</div>
+                    <div class="flex items-center justify-end space-x-3 text-xs font-bold">
+                        <span id="warningTracker" class="text-amber-600">Amaran: 0 / 3</span>
+                        <span id="progressTracker" class="text-blue-700">0 / 30 Dijawab</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="answersForm" onsubmit="submitAnswers(event)">
+                <div id="questionsContainer" class="space-y-8"></div>
+
+                <div class="mt-8 border-t pt-6 flex justify-end">
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded shadow-md transition">
+                        HANTAR JAWAPAN & JANA BORANG OMR
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="omrSection" class="hidden bg-white p-6 sm:p-8 rounded-lg shadow-lg border border-gray-300">
+            <div class="no-print mb-6 flex flex-wrap justify-between items-center bg-gray-50 p-3 rounded border border-gray-200 gap-2">
+                <span class="text-xs text-gray-600 font-medium">Borang OMR Rasmi Pelajar - UJIAN 2 (ULANG NILAI)</span>
+                <button onclick="simpanBuktiPDF()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded shadow">
+                    🖨️ SIMPAN BUKTI PENILAIAN (PDF)
+                </button>
+            </div>
+
+            <div class="border-b-2 border-gray-800 pb-4 mb-4 relative">
+                <div class="flex justify-end mb-1">
+                    <span class="border border-gray-400 text-[10px] px-2 py-0.5 inline-block font-mono">OMR-GIE011-U2-UN</span>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Coat_of_arms_of_Malaysia.svg/500px-Coat_of_arms_of_Malaysia.svg.png" alt="Jata Negara Malaysia" class="w-20 h-auto object-contain mb-2">
+                    <h2 class="text-base font-bold tracking-wider uppercase">JABATAN TENAGA MANUSIA</h2>
+                    <h1 class="text-xl font-extrabold uppercase text-blue-900">KOLEJ TEKNOLOGI TERMAJU</h1>
+                    <h3 class="text-sm font-semibold uppercase tracking-wide">KAMPUS SANDAKAN</h3>
+                    <p class="text-xs font-medium text-gray-600 mt-1">BORANG JAWAPAN OMR & PENILAIAN ISLAMIC EDUCATION (GIE011) — UJIAN 2 (ULANG NILAI)</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs border border-gray-400 p-3 mb-6 bg-gray-50">
+                <div><span class="font-bold">NAMA PELAJAR:</span> <span id="omrNama" class="uppercase font-mono font-semibold"></span></div>
+                <div><span class="font-bold">NO. KAD PENGENALAN:</span> <span id="omrIC" class="font-mono"></span></div>
+                <div><span class="font-bold">NO. DAFTAR PELAJAR (NDP):</span> <span id="omrNDP" class="font-mono"></span></div>
+                <div><span class="font-bold">KELAS:</span> <span id="omrKelas" class="uppercase font-mono"></span></div>
+                <div><span class="font-bold">SESI LATIHAN:</span> <span id="omrSesi" class="uppercase font-mono"></span></div>
+                <div><span class="font-bold">TARIKH UJIAN:</span> <span id="omrTarikh"></span></div>
+            </div>
+
+            <div class="mb-6">
+                <h4 class="text-xs font-bold uppercase mb-2 text-center tracking-wider border-b pb-1">PETAK JAWAPAN OMR (30 SOALAN)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-2 text-xs">
+                    <div class="border border-gray-300 p-2 space-y-1.5" id="omrCol1"></div>
+                    <div class="border border-gray-300 p-2 space-y-1.5" id="omrCol2"></div>
+                    <div class="border border-gray-300 p-2 space-y-1.5" id="omrCol3"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 border-2 border-gray-800 p-4 mb-6">
+                <div class="flex flex-col justify-center items-center border-r border-gray-400 pr-4">
+                    <span class="text-xs font-bold uppercase text-gray-600">JUMLAH MARKAH KESELURUHAN</span>
+                    <div class="text-3xl font-extrabold my-1" id="omrMarkahPercent">0%</div>
+                    <span class="text-xs font-medium text-gray-500" id="omrMarkahDetail">(0 / 30 Soalan Betul)</span>
+                </div>
+                <div class="flex flex-col justify-center items-center">
+                    <span class="text-xs font-bold uppercase text-gray-600">KEPUTUSAN PENILAIAN</span>
+                    <div class="text-2xl font-black mt-1 px-4 py-1 rounded" id="omrKeputusanBadge"></div>
+                </div>
+            </div>
+
+            <div class="border border-gray-400 p-4 text-xs bg-gray-50">
+                <h4 class="font-bold uppercase text-gray-800 mb-2 border-b border-gray-300 pb-1">PERAKUAN SEMAKAN OLEH PEGAWAI PENILAI (PP)</h4>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <p><span class="font-bold">NAMA PEGAWAI PENILAI (PP):</span> <span id="omrPengajar" class="uppercase font-semibold"></span></p>
+                        <p class="mt-4"><span class="font-bold">TANDATANGAN:</span> ___________________________</p>
+                    </div>
+                    <div class="text-right flex flex-col justify-end">
+                        <p><span class="font-bold">TARIKH SEMAKAN:</span> <span id="omrTarikhSemakan"></span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const KUNCI_LAYAK = 'layakUlangNilai_U2';
+        const KUNCI_SUDAH_AMBIL = 'hasTaken_GIE011_UN_U2';
+        const LABEL_FAIL_PDF = 'UJIAN2_ULANG_NILAI';
+
+        const questionsData = [
+            { no: 1, q: "Apakah maksud perkataan nikah dari segi bahasa menurut modul GIE011?", options: { A: "Berkumpul dan bercampur", B: "Berjanji dan bersetuju bersama", C: "Menyampaikan mas kahwin kepada isteri", D: "Mengadakan majlis kenduri secara terbuka" }, ans: "A" },
+            { no: 2, q: "Berapakah bilangan rukun perkahwinan dalam Islam?", options: { A: "Tiga rukun", B: "Lima perkara asas", C: "Enam perkara utama", D: "Tujuh perkara keseluruhan" }, ans: "B" },
+            { no: 3, q: "Apakah istilah bagi maskahwin yang ditetapkan dan dipersetujui oleh kedua-dua belah pihak tanpa memandang nilai maskahwin saudara-saudara perempuan lain?", options: { A: "Mut'ah", B: "Mahar Misil", C: "Mahar Musamma", D: "Nafkah zahir dan batin" }, ans: "C" },
+            { no: 4, q: "Perkataan talak berasal daripada bahasa Arab yang membawa maksud:", options: { A: "Mengikat", B: "Menghimpunkan", C: "Mengembalikan semula", D: "Melepaskan atau menanggalkan" }, ans: "D" },
+            { no: 5, q: "Berapakah tempoh idah bagi isteri yang kematian suami dalam keadaan tidak hamil?", options: { A: "Tiga bulan", B: "Tiga kali suci", C: "Empat bulan 10 hari", D: "Enam bulan penuh berturut-turut" }, ans: "C" },
+            { no: 6, q: "Apakah pengertian nusyuz berdasarkan modul GIE011?", options: { A: "Isteri yang derhaka", B: "Suami yang mengabaikan nafkah", C: "Perceraian dengan bayaran tebusan", D: "Sumpah suami tidak mencampuri isterinya" }, ans: "A" },
+            { no: 7, q: "Apakah hukum asal bagi urusan jual beli dalam Islam?", options: { A: "Wajib", B: "Harus hukumnya", C: "Sunat muakkad sahaja", D: "Makruh dalam semua keadaan" }, ans: "B" },
+            { no: 8, q: "Antara berikut, yang manakah merupakan rukun gadaian (ar-Rahnu)?\ni. Penggadai dan penerima gadaian\nii. Benda yang digadaikan dan hutang\niii. Dua orang saksi yang adil dan baligh\niv. Ijab dan kabul", options: { A: "i dan ii", B: "i, ii dan iv", C: "ii, iii dan iv sahaja", D: "Semua pernyataan i, ii, iii dan iv" }, ans: "B" },
+            { no: 9, q: "Bilakah hukum perkahwinan menjadi WAJIB ke atas seorang lelaki?", options: { A: "Mempunyai tabiat yang sederhana", B: "Bimbang akan menganiaya isterinya", C: "Tidak mampu memberi nafkah zahir dan batin", D: "Mempunyai naluri kuat hingga boleh terjatuh ke lembah maksiat serta mampu" }, ans: "D" },
+            { no: 10, q: "Antara berikut, sebab manakah yang menjadikan seorang perempuan haram dinikahi buat SELAMANYA?\ni. Keturunan atau nasab\nii. Penyusuan\niii. Persemendaan (musyaharah)\niv. Menghimpunkan dua beradik dalam satu masa", options: { A: "i dan iii", B: "i, ii dan iii", C: "ii, iii dan iv sahaja", D: "Semua pernyataan i, ii, iii dan iv" }, ans: "B" },
+            { no: 11, q: "Apakah perbezaan utama antara Talak Bain Sughra dengan Talak Bain Kubra?", options: { A: "Bain Sughra tiada tempoh idah", B: "Bain Kubra boleh dirujuk tanpa akad", C: "Bain Sughra boleh akad baru, Bain Kubra perlu isteri kahwin lain dahulu", D: "Kedua-duanya membolehkan suami merujuk isteri dalam masa idah secara terus" }, ans: "C" },
+            { no: 12, q: "Mengapakah perceraian secara khuluk dikenali sebagai 'tebus talak'?", options: { A: "Suami membayar denda kepada qadhi", B: "Isteri memberi wang atau harta kepada suami", C: "Mahkamah syariah membatalkan nikah tanpa bayaran", D: "Suami menyamakan anggota isteri dengan ibunya secara lisan" }, ans: "B" },
+            { no: 13, q: "Mengapakah hak penjagaan anak (hadanah) pada peringkat awal lazimnya diberikan kepada kaum ibu?", options: { A: "Ibu lebih penyayang, sabar dan bertimbang rasa", B: "Bapa dikecualikan daripada tanggungjawab nafkah anak", C: "Ibu tidak perlu memenuhi sebarang syarat kelayakan agama", D: "Anak kecil tidak boleh tinggal bersama waris lelaki sama sekali" }, ans: "A" },
+            { no: 14, q: "Apakah jenis riba yang berlaku apabila seseorang meminjamkan RM1,000 dan mensyaratkan peminjam membayar balik RM1,200?", options: { A: "Riba Al-Yad", B: "Riba al-Qardhi", C: "Riba Al-Fadhl yang haram", D: "Riba Al-Nasi'ah kerana lewat bayar" }, ans: "B" },
+            { no: 15, q: "Apakah hikmah diharuskan kegiatan sewa-menyewa (ijarah) dalam Islam?\ni. Memberi peluang orang yang tidak memiliki barang menggunakannya\nii. Mewujudkan perasaan bantu-membantu dan amanah\niii. Membolehkan pemilik barang mengambil keuntungan berganda melalui riba\niv. Membuka peluang golongan berkepakaran memperluaskan pendapatan", options: { A: "i dan ii", B: "i, ii dan iv", C: "ii, iii dan iv sahaja", D: "Semua pernyataan i, ii, iii dan iv" }, ans: "B" },
+            { no: 16, q: "Dalam keadaan manakah maskahwin (mahar) akan gugur SEPARUH daripada jumlah yang ditetapkan?", options: { A: "Suami meninggal dunia sebelum persetubuhan", B: "Suami menceraikan isteri sebelum persetubuhan", C: "Suami memfasakhkan nikah sebab kecacatan pada isteri", D: "Isteri meninggal dunia sebelum berlaku persetubuhan dengan suami" }, ans: "B" },
+            { no: 17, q: "Apakah perbezaan hukuman kafarah antara suami yang melanggar sumpah Ila' dengan suami yang melakukan Zihar?", options: { A: "Ila' berpuasa 3 hari; Zihar berpuasa 2 bulan berturut-turut", B: "Ila' membebaskan dua orang hamba; Zihar memberi makan 10 miskin", C: "Kedua-dua Ila' dan Zihar hanya perlu membayar dam seekor kambing sahaja", D: "Ila' memberi makan 60 miskin; Zihar pula memberi makan 10 orang miskin sahaja" }, ans: "A" },
+            { no: 18, q: "Bagaimanakah perbandingan hak seorang isteri yang berada dalam tempoh idah Talak Raj'i berbanding idah Talak Bain?", options: { A: "Kedua-duanya berhak mendapat nafkah penuh dan harta pusaka", B: "Isteri talak raj'i bebas keluar rumah tanpa keizinan bekas suami", C: "Isteri talak bain mendapat nafkah makan minum tetapi tiada tempat tinggal", D: "Isteri talak raj'i berhak mendapat nafkah dan tempat tinggal; talak bain hanya tempat tinggal" }, ans: "D" },
+            { no: 19, q: "Mengapakah hukum jual beli boleh berubah daripada HARUS kepada MAKRUH dan HARAM pada hari Jumaat?", options: { A: "Makruh pada waktu pagi; Haram selepas selesai solat Asar", B: "Makruh selepas azan pertama; Haram selepas azan kedua Jumaat", C: "Makruh bagi barangan keperluan asas; Haram bagi barangan mewah sahaja", D: "Makruh jika pembeli bukan Muslim; Haram jika penjual tidak berniat ikhlas" }, ans: "B" },
+            { no: 20, q: "Bagaimanakah pandangan Islam terhadap seseorang yang berkemampuan tetapi sengaja menangguhkan bayaran hutangnya setelah tiba tempoh?", options: { A: "Diharuskan sehingga pemiutang menuntut di mahkamah", B: "Dianggap perbuatan makruh dan tidak menjejaskan akhlak", C: "Dianggap perbuatan zalim serta termasuk dalam dosa besar", D: "Dimaafkan secara automatik jika hutang tersebut berbentuk wang tunai" }, ans: "C" },
+            { no: 21, q: "Susun proses peminangan yang betul mengikut turutan syarak berdasarkan modul GIE011:\ni. Merisik dengan menghantar wakil atau datang sendiri menyiasat latar belakang\nii. Mengenal pasti calon pilihan mengikut kriteria agama dan akhlak\niii. Meminang bagi menentukan tarikh perkahwinan dan kadar mahar\niv. Melaksanakan majlis akad nikah bersama wali dan dua saksi", options: { A: "i, ii, iii, iv", B: "ii, i, iii dan iv", C: "iii, i, ii dan iv sahaja", D: "ii, iii, i dan iv secara berturutan" }, ans: "B" },
+            { no: 22, q: "Seorang suami menghilangkan diri tanpa diketahui beritanya selama lebih daripada satu tahun dan tidak meninggalkan nafkah selama tiga bulan. Apakah tindakan perundangan Islam yang boleh diambil oleh isterinya?", options: { A: "Memohon cerai fasakh di mahkamah", B: "Terus berkahwin lain tanpa perlu idah", C: "Melafazkan sumpah li'an di dalam masjid", D: "Menjatuhkan talak raj'i sendiri ke atas suaminya" }, ans: "A" },
+            { no: 23, q: "Susun langkah yang perlu diambil oleh seorang suami untuk mengatasi perbuatan nusyuz isteri mengikut turutan syarak:\ni. Mengasingkan diri daripada isteri tidak lebih daripada tiga hari\nii. Memberi nasihat dengan bijaksana dan menerangkan kesalahan isteri\niii. Memukul dengan tujuan mengajar tanpa mencederakan bahagian sensitif", options: { A: "i, ii, iii", B: "ii, i dan iii", C: "iii, ii dan i sahaja", D: "i, iii dan ii secara berturutan" }, ans: "B" },
+            { no: 24, q: "Seorang peniaga ingin menukar 10 gram emas lama dengan 10 gram emas baharu di kedai emas. Apakah syarat yang wajib dipatuhi agar pertukaran barang sama jenis ini tidak terjebak dalam riba?\ni. Sama sukatan atau timbangannya\nii. Dilakukan secara tunai\niii. Berterimaan di dalam majlis akad\niv. Boleh ditangguhkan penyerahannya selama seminggu", options: { A: "i dan iv", B: "i, ii dan iii", C: "ii, iii dan iv sahaja", D: "Semua pernyataan i, ii, iii dan iv" }, ans: "B" },
+            { no: 25, q: "Encik Ahmad menceraikan isterinya dengan talak satu ketika isterinya sedang haid. Setelah dua minggu, Encik Ahmad menyesal dan ingin rujuk semula tanpa akad nikah baharu. Bagaimanakah status talak dan kebolehannya untuk rujuk?", options: { A: "Talak tidak sah dan tidak perlu rujuk", B: "Talak Sunni yang hanya sah dengan akad baru", C: "Talak Bid'ie (haram), namun tetap sah dan boleh dirujuk", D: "Talak Bain Kubra yang menghalang pasangan kembali selama-lamanya" }, ans: "C" },
+            { no: 26, q: "Puan Aminah diceraikan suaminya dengan talak satu sebelum mereka sempat bersatu (belum disetubuhi). Selepas sebulan, bekas suaminya ingin merujuknya kembali dengan melafazkan rujuk. Mengapakah hasrat rujuk tersebut tidak sah?", options: { A: "Kerana lafaz rujuk mesti bertaklik", B: "Kerana isteri yang belum disetubuhi tiada idah dan jatuh talak bain sughra", C: "Kerana tempoh idah bagi wanita belum disetubuhi ialah empat bulan sepuluh hari", D: "Kerana bekas suami wajib menunggu wanita tersebut berkahwin dengan lelaki lain dahulu" }, ans: "B" },
+            { no: 27, q: "Selepas bercerai, hak hadanah anak berumur 5 tahun diserahkan kepada ibunya. Setahun kemudian, ibu tersebut berkahwin dengan seorang lelaki ajnabi yang tiada hubungan kekeluargaan dengan anak itu. Apakah kesannya mengikut turutan keutamaan hadanah?", options: { A: "Hak kekal kepada ibu secara mutlak", B: "Anak berumur 6 tahun wajib memilih sendiri penjaganya", C: "Hak penjagaan ibu gugur dan berpindah kepada nenek sebelah ibu", D: "Hak penjagaan terus diserahkan kepada bapa saudara sebelah bapa" }, ans: "C" },
+            { no: 28, q: "Seorang lelaki berkemampuan dari segi kewangan untuk berpoligami, tetapi dia menyedari dirinya tidak mampu membahagikan giliran dan nafkah batin secara adil, lalu ingin bernikah di luar pengetahuan mahkamah. Apakah pelanggaran syarak dan undang-undang yang berlaku?\ni. Melanggar syarat keadilan yang ditetapkan dalam Surah An-Nisa' ayat 3\nii. Melakukan kezaliman kerana sengaja melanggar syarat poligami\niii. Melanggar Seksyen 23 yang mewajibkan kebenaran bertulis Hakim Syariah\niv. Tetap dianggap sah kerana lelaki dibenarkan berkahwin sehingga empat orang tanpa syarat", options: { A: "i dan ii", B: "i, ii dan iii", C: "ii, iii dan iv sahaja", D: "Semua pernyataan i, ii, iii dan iv" }, ans: "B" },
+            { no: 29, q: "Encik Zaki menggadaikan seutas rantai emas bernilai RM8,000 kepada sebuah institusi ar-Rahnu untuk meminjam RM5,000. Setelah tempoh tamat, Encik Zaki gagal melunaskan hutang lalu barang gadaian dijual pada harga RM8,000. Bagaimanakah pengurusan hasil jualan tersebut mengikut syarak?", options: { A: "Pemegang gadaian mengambil kesemua RM8,000", B: "Barang gadaian menjadi hak milik kekal pemegang gadaian", C: "Pemegang gadaian mengambil RM5,000 dan memulangkan baki RM3,000", D: "Pemegang gadaian mengenakan faedah tambahan RM1,000 atas kelewatan bayar hutang" }, ans: "C" },
+            { no: 30, q: "Seorang pelajar membeli sebuah telefon bimbit daripada rakannya dengan harga RM500 secara akad jual beli, tetapi pembayarannya ditangguhkan di luar majlis akad lalu dikenakan tambahan menjadi RM550. Apakah kesimpulan hukum bagi transaksi ini?\ni. Mengandungi unsur Riba Al-Yad atau Riba Al-Nasi'ah yang diharamkan\nii. Bercanggah dengan syarat jual beli yang melarang penipuan dan pertambahan riba\niii. Akad tersebut sah dan halal selagi pembeli bersetuju membayar lebihan RM50\niv. Pembeli wajib membayar RM500 sahaja mengikut nilai harga asal yang diakadkan", options: { A: "i dan ii", B: "i, ii dan iv", C: "ii, iii dan iv sahaja", D: "Semua pernyataan i, ii, iii dan iv" }, ans: "B" }
+        ];
+
+        let studentDetails = {};
+        const studentAnswers = {};
+        let timerInterval = null;
+        let timeRemaining = 60 * 60;
+        let warningCount = 0;
+        const maxWarnings = 3;
+        let isQuizActive = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem(KUNCI_SUDAH_AMBIL) === 'true') {
+                document.body.innerHTML = `
+                    <div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center max-w-md border border-red-300">
+                            <h2 class="text-xl font-bold text-red-600 mb-2">AKSES DIHALANG</h2>
+                            <p class="text-sm text-gray-700">Anda telah melengkapkan Penilaian Ulang Nilai ini sebelum ini. Penilaian ulangan hanya dibenarkan satu kali sahaja.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (localStorage.getItem(KUNCI_LAYAK) !== 'true') {
+                document.body.innerHTML = `
+                    <div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center max-w-md border border-amber-400">
+                            <h2 class="text-xl font-bold text-amber-700 mb-2">TIDAK LAYAK MENGAKSES</h2>
+                            <p class="text-sm text-gray-700 mb-4">Halaman ini hanya dibuka secara automatik kepada pelajar yang mendapat keputusan <strong>BELUM TERAMPIL</strong> pada penilaian utama.</p>
+                            <a href="index.html" class="inline-block bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded">Kembali ke Menu Utama</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const savedData = JSON.parse(localStorage.getItem('dataPelajar_UlangNilai') || '{}');
+            if (savedData.nama) {
+                document.getElementById('inputNama').value = savedData.nama;
+                document.getElementById('inputIC').value = savedData.ic;
+                document.getElementById('inputNDP').value = savedData.ndp;
+                document.getElementById('inputKelas').value = savedData.kelas;
+                document.getElementById('inputSesi').value = savedData.sesi;
+                document.getElementById('inputTarikh').value = savedData.tarikh;
+            }
+        });
+
+        function startQuiz(e) {
+            e.preventDefault();
+            studentDetails = {
+                nama: document.getElementById('inputNama').value,
+                ic: document.getElementById('inputIC').value,
+                ndp: document.getElementById('inputNDP').value,
+                kelas: document.getElementById('inputKelas').value,
+                sesi: document.getElementById('inputSesi').value,
+                tarikh: document.getElementById('inputTarikh').value,
+                pengajar: document.getElementById('inputPengajar').value
+            };
+
+            document.getElementById('studentFormSection').classList.add('hidden');
+            document.getElementById('quizQuestionsSection').classList.remove('hidden');
+            
+            renderQuestions();
+            startTimer();
+            initAntiCheat();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function initAntiCheat() {
+            isQuizActive = true;
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) elem.requestFullscreen().catch(() => {});
+
+            document.addEventListener('contextmenu', event => { if (isQuizActive) event.preventDefault(); });
+            ['copy', 'cut', 'paste'].forEach(evt => {
+                document.addEventListener(evt, event => {
+                    if (isQuizActive) {
+                        event.preventDefault();
+                        alert("⚠️ AMARAN: Fungsi salin dan tampal (Copy/Paste) adalah dilarang semasa ujian!");
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (!isQuizActive) return;
+                if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 'c' || e.key === 'C' || e.key === 'p' || e.key === 'P'))) {
+                    e.preventDefault();
+                    alert("⚠️ AMARAN: Kekunci pintasan tidak dibenarkan semasa ujian!");
+                }
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (isQuizActive && document.hidden) triggerCheatWarning("Anda dikesan meninggalkan tab ujian atau membuka aplikasi lain!");
+            });
+            window.addEventListener('blur', () => {
+                if (isQuizActive) triggerCheatWarning("Tetingkap ujian hilang fokus! Jangan buka aplikasi atau tetingkap lain.");
+            });
+            document.addEventListener('fullscreenchange', () => {
+                if (isQuizActive && !document.fullscreenElement) triggerCheatWarning("Anda telah keluar daripada mod Skrin Penuh (Fullscreen)!");
+            });
+        }
+
+        function triggerCheatWarning(reason) {
+            if (!isQuizActive) return;
+            warningCount++;
+            document.getElementById('warningTracker').innerText = `Amaran: ${warningCount} / ${maxWarnings}`;
+
+            if (warningCount >= maxWarnings) {
+                isQuizActive = false;
+                alert(`🚨 UJIAN DITAMATKAN!\n\nSebab: ${reason}\nAnda telah melanggar peraturan keselamatan sebanyak ${maxWarnings} kali. Jawapan anda dihantar secara automatik.`);
+                autoSubmitAnswers();
+            } else {
+                alert(`⚠️ AMARAN PELANGGARAN (${warningCount}/${maxWarnings})!\n\n${reason}\n\nJika anda melakukannya sehingga ${maxWarnings} kali, ujian ini akan ditamatkan serta-merta.`);
+                if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById('timerDisplay').innerText = `Masa: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    isQuizActive = false;
+                    alert("Masa 60 minit telah tamat! Jawapan anda akan dihantar secara automatik.");
+                    autoSubmitAnswers();
+                }
+            }, 1000);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questionsData.forEach(q => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-gray-200 rounded-lg p-5 bg-gray-50 hover:bg-white transition shadow-sm';
+                
+                let optionsHTML = '';
+                for (const key in q.options) {
+                    optionsHTML += `
+                        <label class="flex items-start space-x-3 p-2.5 rounded hover:bg-blue-50 cursor-pointer border border-transparent hover:border-blue-200 transition">
+                            <input type="radio" name="question_${q.no}" value="${key}" onchange="recordAnswer(${q.no}, '${key}')" class="mt-0.5 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                            <span class="text-sm font-medium text-gray-800"><strong class="text-blue-900">${key}.</strong> ${q.options[key].replace(/\n/g, '<br>')}</span>
+                        </label>
+                    `;
+                }
+
+                qCard.innerHTML = `
+                    <p class="font-bold text-base text-blue-950 mb-3 whitespace-pre-line">${q.no}. ${q.q}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                `;
+                container.appendChild(qCard);
+            });
+        }
+
+        function recordAnswer(qNo, selectedOption) {
+            studentAnswers[qNo] = selectedOption;
+            const count = Object.keys(studentAnswers).length;
+            document.getElementById('progressTracker').innerText = `${count} / 30 Dijawab`;
+        }
+
+        function submitAnswers(e) {
+            e.preventDefault();
+            if (Object.keys(studentAnswers).length < 30) {
+                if (!confirm("Anda belum menjawab semua soalan. Adakah anda pasti mahu menghantar?")) return;
+            }
+            processSubmission();
+        }
+
+        function autoSubmitAnswers() { processSubmission(); }
+
+        function processSubmission() {
+            isQuizActive = false;
+            if (timerInterval) clearInterval(timerInterval);
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+
+            localStorage.setItem(KUNCI_SUDAH_AMBIL, 'true');
+            localStorage.removeItem(KUNCI_LAYAK);
+
+            document.getElementById('quizQuestionsSection').classList.add('hidden');
+            document.getElementById('omrSection').classList.remove('hidden');
+
+            generateOMR();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generateOMR() {
+            document.getElementById('omrNama').innerText = studentDetails.nama;
+            document.getElementById('omrIC').innerText = studentDetails.ic;
+            document.getElementById('omrNDP').innerText = studentDetails.ndp;
+            document.getElementById('omrKelas').innerText = studentDetails.kelas;
+            document.getElementById('omrSesi').innerText = studentDetails.sesi;
+            document.getElementById('omrTarikh').innerText = formatDate(studentDetails.tarikh);
+            document.getElementById('omrPengajar').innerText = studentDetails.pengajar;
+            document.getElementById('omrTarikhSemakan').innerText = formatDate(studentDetails.tarikh);
+
+            let totalCorrect = 0;
+            const col1 = document.getElementById('omrCol1');
+            const col2 = document.getElementById('omrCol2');
+            const col3 = document.getElementById('omrCol3');
+            col1.innerHTML = ''; col2.innerHTML = ''; col3.innerHTML = '';
+
+            questionsData.forEach(q => {
+                const userAns = studentAnswers[q.no] || null;
+                const isCorrect = userAns === q.ans;
+                if (isCorrect) totalCorrect++;
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between py-1 border-b border-gray-200 last:border-b-0';
+
+                let bubblesHTML = '';
+                ['A', 'B', 'C', 'D'].forEach(opt => {
+                    let isFilled = (userAns === opt);
+                    let markHTML = isFilled ? (isCorrect ? `<span class="omr-mark correct">✓</span>` : `<span class="omr-mark wrong">✗</span>`) : '';
+                    bubblesHTML += `<div class="omr-bubble ${isFilled ? 'filled' : ''}">${opt}${markHTML}</div>`;
+                });
+
+                row.innerHTML = `<span class="font-bold w-6 text-gray-700">${q.no.toString().padStart(2, '0')}.</span><div class="flex space-x-2">${bubblesHTML}</div>`;
+                if (q.no <= 10) col1.appendChild(row);
+                else if (q.no <= 20) col2.appendChild(row);
+                else col3.appendChild(row);
+            });
+
+            const percentage = Math.round((totalCorrect / 30) * 100);
+            document.getElementById('omrMarkahPercent').innerText = `${percentage}%`;
+            document.getElementById('omrMarkahDetail').innerText = `(${totalCorrect} / 30 Soalan Betul)`;
+
+            const badge = document.getElementById('omrKeputusanBadge');
+            if (percentage >= 60) {
+                badge.innerText = "TERAMPIL";
+                badge.className = "text-2xl font-black mt-1 px-4 py-1 rounded bg-green-100 text-green-800 border border-green-400";
+            } else {
+                badge.innerText = "BELUM TERAMPIL";
+                badge.className = "text-2xl font-black mt-1 px-4 py-1 rounded bg-red-100 text-red-800 border border-red-400";
+            }
+        }
+
+        function simpanBuktiPDF() {
+            const tajukAsal = document.title;
+            const namaBersih = studentDetails.nama.trim().replace(/\s+/g, '_').toUpperCase();
+            const statusText = document.getElementById('omrKeputusanBadge').innerText.replace(/\s+/g, '_');
+            
+            document.title = `BUKTI_OMR_GIE011_${LABEL_FAIL_PDF}_${namaBersih}_${statusText}`;
+            window.print();
+            setTimeout(() => { document.title = tajukAsal; }, 1000);
+        }
+
+        function formatDate(str) {
+            if (!str) return '';
+            const parts = str.split('-');
+            return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : str;
+        }
+    </script>
+</body>
+</html>
